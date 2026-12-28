@@ -49,7 +49,7 @@ footer{margin-top:26px;color:var(--mut);font-size:.75rem}
 </head>
 <body>
 <h1 data-i18n="title">Chancenradar</h1>
-<div class="sub"><span data-i18n="datenstand">Datenstand (Sonntags-Sammlung):</span> <span id="datum"></span> · <span data-i18n="upd">erzeugt:</span> 28.12.2026 21:39</div>
+<div class="sub"><span data-i18n="datenstand">Datenstand (Sonntags-Sammlung):</span> <span id="datum"></span> · <span data-i18n="upd">erzeugt:</span> 28.12.2026 21:52</div>
 <nav>
   <a href="index.html" data-i18n="navDash">Dashboard</a>
   <a href="chancenradar.html" class="aktiv" data-i18n="navChancen">Chancenradar</a>
@@ -93,7 +93,7 @@ footer{margin-top:26px;color:var(--mut);font-size:.75rem}
 <th>Branche</th><th data-i18n="kqAkt">Kaufquote aktuell</th><th data-i18n="d4">Δ 4 Wochen</th><th data-i18n="d8">Δ 8 Wochen</th><th data-i18n="trend">Trend</th>
 </tr></thead><tbody></tbody></table></div>
 
-<footer>28.12.2026 21:39 · <span data-i18n="disc">Heuristische Entscheidungshilfe, keine Anlageberatung. Scores vergleichen beobachtete Indikatoren, sie sind keine Kursprognose. Risiko-Einstufung deckt nur die gezeigten Indikatoren ab.</span></footer>
+<footer>28.12.2026 21:52 · <span data-i18n="disc">Heuristische Entscheidungshilfe, keine Anlageberatung. Scores vergleichen beobachtete Indikatoren, sie sind keine Kursprognose. Risiko-Einstufung deckt nur die gezeigten Indikatoren ab.</span></footer>
 
 <div class="modal" id="modal" onclick="if(event.target===this)this.classList.remove('open')">
 <div class="mbox" id="mbox"></div>
@@ -148,11 +148,11 @@ function listenHTML(){
 
 function filter(){
   const reg=freg.value, br=fbr.value, risk=frisk.value, sma=fsma.value;
-  const wlTick=(wlCur&&DATA.wl&&DATA.wl[wlCur])?DATA.wl[wlCur].tickers:null;
+  /* Watchlist-Auswahl dient nur der Erinnerung/Synchronisation - es wird immer alles angezeigt. */
   const minK=parseFloat(fkaufp.value), minU=parseFloat(fup.value), minN=parseFloat(fn.value), minS=parseFloat(fscore.value);
   const q=fq.value.toLowerCase();
   rows=DATA.rows.filter(r=>
-    (!wlTick||wlTick.includes(r.ticker))&&(!reg||r.region===reg)&&(!br||r.branche===br)&&(!risk||r.risk===risk)&&
+    (!reg||r.region===reg)&&(!br||r.branche===br)&&(!risk||r.risk===risk)&&
     (sma===''||(sma==='ueber'? (r.kurs&&r.sma200&&r.kurs>r.sma200):(r.kurs&&r.sma200&&r.kurs<=r.sma200)))+
     (!isNaN(minK)?((r.kaufp??-1)>=minK):true)&&
     (!isNaN(minU)?((r.up??-1e9)>=minU):true)&&
@@ -249,11 +249,11 @@ let wlCur=localStorage.getItem('wlSel')||'';
 function wlInit(){
   const sel=document.getElementById('wlsel');
   if(!sel||!DATA.wl)return;
-  sel.innerHTML='<option value="">Alle Werte</option>'+Object.entries(DATA.wl).map(([id,w])=>`<option value="${id}">${w.name}</option>`).join('');
-  if(!DATA.wl[wlCur])wlCur='';
+  sel.innerHTML=Object.entries(DATA.wl).map(([id,w])=>`<option value="${id}">${w.name}</option>`).join('');
+  if(!DATA.wl[wlCur])wlCur=Object.keys(DATA.wl)[0]||'';
   sel.value=wlCur;
 }
-function setWL(v){wlCur=v||'';localStorage.setItem('wlSel',wlCur);const sel=document.getElementById('wlsel');if(sel)sel.value=wlCur;filter();}
+function setWL(v){wlCur=v||'';localStorage.setItem('wlSel',wlCur);const sel=document.getElementById('wlsel');if(sel)sel.value=wlCur;}
 wlInit();listenHTML();filter();branchenHTML();rotationHTML();
 </script>
 </body>
