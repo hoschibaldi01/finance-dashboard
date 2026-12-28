@@ -14,7 +14,7 @@ Oben rechts auf der Startseite kann zwischen vordefinierten Watchlists gewechsel
 
 - Kursdaten: Yahoo Finance (yfinance, Batch-Downloads)
 - Analystenkonsens: Yahoo Finance (Kauf/Halten/Verkaufen, Kursziele)
-- Nachrichten: Finnhub (free tier) + öffentliche RSS-Feeds
+- Nachrichten: Finnhub General News (free tier), Tagesschau (Startseite + Konjunktur), Börse Frankfurt News-RSS
 - Keine API-Schlüssel im Frontend, keine kostenpflichtigen Dienste
 
 ## Kennzahlen
